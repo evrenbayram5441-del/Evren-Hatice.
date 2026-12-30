@@ -182,7 +182,7 @@
       right: 16px;
       z-index: 40;
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
       pointer-events: none;
     }
@@ -211,6 +211,64 @@
     .icon-btn.hidden {
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* Tatlı yılbaşı müzik butonu */
+    .music-pill {
+      pointer-events: auto;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 227, 180, 0.5);
+      background: linear-gradient(135deg, rgba(138, 18, 40, 0.82), rgba(74, 10, 26, 0.86));
+      color: #fff6de;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow:
+        0 4px 16px rgba(138, 18, 40, 0.4),
+        inset 0 1px 0 rgba(255, 240, 200, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .music-pill:active {
+      transform: scale(0.93);
+    }
+
+    .music-pill .m-icon {
+      font-size: 15px;
+      display: inline-block;
+    }
+
+    .music-pill.playing {
+      border-color: rgba(255, 224, 130, 0.85);
+      background: linear-gradient(135deg, rgba(185, 24, 52, 0.88), rgba(110, 14, 34, 0.9));
+      box-shadow:
+        0 0 18px rgba(255, 210, 110, 0.42),
+        0 4px 18px rgba(185, 24, 52, 0.48),
+        inset 0 1px 0 rgba(255, 245, 210, 0.4);
+      animation: xmasGlow 2.4s ease-in-out infinite alternate;
+    }
+
+    .music-pill.playing .m-icon {
+      animation: bellSwing 1.6s ease-in-out infinite;
+    }
+
+    @keyframes xmasGlow {
+      from { box-shadow: 0 0 12px rgba(255, 210, 110, 0.3), 0 4px 14px rgba(185, 24, 52, 0.42); }
+      to   { box-shadow: 0 0 22px rgba(255, 220, 128, 0.62), 0 4px 20px rgba(220, 32, 64, 0.56); }
+    }
+
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-12deg); }
+      75% { transform: rotate(12deg); }
     }
 
     /* Slaytlar */
@@ -700,7 +758,9 @@
   <!-- Üst Kontrol -->
   <div class="top-bar">
     <button class="icon-btn hidden" id="backBtn" aria-label="Önceki sayfa">←</button>
+    <button class="music-pill" id="musicBtn" aria-label="Müziği aç veya kapat"><span class="m-icon">🎄</span><span class="m-text">Müzik</span></button>
   </div>
+  <audio id="bgMusic" src="sarki.mp3" loop preload="auto"></audio>
 
   <!-- Slaytlar -->
   <div class="slides-wrap" id="slidesWrap">
@@ -1430,6 +1490,49 @@
           ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
       }
+
+      /* 6.5) Arka plan müziği (sarki.mp3) */
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      let musicStarted = false;
+
+      const mIcon = musicBtn.querySelector('.m-icon');
+      const mText = musicBtn.querySelector('.m-text');
+      function updateMusicIcon() {
+        if (bgMusic.paused) {
+          musicBtn.classList.remove('playing');
+          mIcon.textContent = '🎄';
+          mText.textContent = 'Müzik';
+        } else {
+          musicBtn.classList.add('playing');
+          mIcon.textContent = '🔔';
+          mText.textContent = 'Çalıyor';
+        }
+      }
+
+      function tryStartMusic() {
+        if (musicStarted) return;
+        musicStarted = true;
+        bgMusic.volume = 0.7;
+        bgMusic.play().then(updateMusicIcon).catch(() => {
+          musicStarted = false;
+          updateMusicIcon();
+        });
+      }
+
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        musicStarted = true;
+        if (bgMusic.paused) {
+          bgMusic.volume = 0.7;
+          bgMusic.play().then(updateMusicIcon).catch(updateMusicIcon);
+        } else {
+          bgMusic.pause();
+          updateMusicIcon();
+        }
+      });
+
+      document.addEventListener('click', tryStartMusic, { once: true });
 
       /* 7) Sürpriz butonu */
       const surpriseBtn = document.getElementById('surpriseBtn');
