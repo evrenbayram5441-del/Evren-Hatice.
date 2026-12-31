@@ -6,7 +6,7 @@
   <title>Hatice &amp; Evren - Yeni Yılımız Kutlu Olsun Sevgilim 🫶</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-top: #040915;
@@ -734,6 +734,49 @@
       width: 24px;
       background: var(--gold);
     }
+
+    /* İlk 4 sayfaya eklenen şirin el yazısı sözler */
+    .cute-quote {
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      font-size: clamp(1.32rem, 5vw, 1.62rem);
+      line-height: 1.24;
+      color: #fff6e0;
+      max-width: min(360px, 92vw);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 18px rgba(246, 227, 180, 0.42);
+      letter-spacing: 0.01em;
+    }
+
+    .cute-quote--q0 {
+      margin-top: 26px;
+    }
+
+    .cute-quote--q1 {
+      margin-top: 22px;
+      font-size: clamp(1.22rem, 4.4vw, 1.48rem);
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: rgba(12, 24, 46, 0.38);
+      border: 1px solid rgba(246, 227, 180, 0.22);
+      backdrop-filter: blur(4px);
+    }
+
+    .cute-quote--q2 {
+      margin-top: 12px;
+      font-size: clamp(1.16rem, 4.2vw, 1.38rem);
+      line-height: 1.18;
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: 14px;
+      background: rgba(12, 24, 46, 0.4);
+      border: 1px solid rgba(246, 227, 180, 0.2);
+      backdrop-filter: blur(3px);
+    }
+
+    .cute-quote--q3 {
+      margin-bottom: 20px;
+      font-size: clamp(1.38rem, 5.2vw, 1.7rem);
+    }
   </style>
 </head>
 <body data-slide="0">
@@ -770,6 +813,7 @@
       <h1 class="hero-title">Hatice &amp;<br>Evren</h1>
       <p class="hero-sub">Ay ışığında beraber yeni yıla doğru balımmm</p>
       <div class="tap-pill">Dokunarak ilerle bitanem benim 🤍</div>
+      <p class="cute-quote cute-quote--q0">Sevmek sanatsa kalbimin en güzel eserisin.</p>
     </section>
 
     <!-- 2. Sayfa: Sayaç -->
@@ -802,6 +846,7 @@
 
       <div class="countdown-label">1 OCAK 2027'YE KALAN</div>
       <div class="countdown-line" id="countdownText">0 gün · 00 sa · 00 dk · 00 sn</div>
+      <p class="cute-quote cute-quote--q1">Dün seni sevdim, bu günde seviyorum öbur gun borcum olsun, yasarsam söz yine seni seveceğim.</p>
     </section>
 
     <!-- 3. Sayfa: Mektup -->
@@ -813,10 +858,12 @@
         <p>Sana olan sevgim kelimelere sığmıyor bitanem ,seninle tanıştığımdan beri hiç bu kadar güzel hissetmemiştim hersey için teşekkür ederim balım.beraber nice mutlu seneleree.</p>
         <div class="letter-sign">Her zaman seninleyim, Evren</div>
       </div>
+      <p class="cute-quote cute-quote--q2">Öylesine seviyorumki seni<br>Öylesine saf Öylesine temiz<br>Oylesine derin ve "öylesine değil"</p>
     </section>
 
     <!-- 4. Sayfa: Sürpriz ve Çiçekler -->
     <section class="slide" data-index="3">
+      <p class="cute-quote cute-quote--q3">Look at the stars, look how they shine for you</p>
       <button class="surprise-btn" id="surpriseBtn">Mektubunu Aç bebisim 🤍</button>
       <div class="surprise-card" id="surpriseCard">
         <h2>Yeni Yılımız Kutlu Olsun Hayatım , Sen Benim En büyük Hediyemsin 🤍💫</h2>
@@ -1547,4 +1594,3 @@
   </script>
 </body>
 </html>
-```
